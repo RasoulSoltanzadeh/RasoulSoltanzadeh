@@ -90,4 +90,4 @@ class RoleModelForm(forms.ModelForm):
     
     class Meta:
         model = MemberCarRelationship
-        fields = ['user', 'house', 'role']
+        fields = ['user', 'car', 'role']

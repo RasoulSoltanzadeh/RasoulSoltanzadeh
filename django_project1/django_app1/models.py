@@ -27,4 +27,4 @@ class MemberCarRelationship(models.Model):
     role = models.CharField(max_length=32, blank=True)
     
     def __str__(self):
-        return f"user: {self.user.username} car: {self.house.name} role: {self.role}"
+        return f"user: {self.user.username} car: {self.car.name} role: {self.role}"

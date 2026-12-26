@@ -22,7 +22,7 @@
     <h2>Add a car</h2>
     <form class="form form-grid" method="post" action="{% url 'app' %}">
         {% csrf_token %}
-        {{ house_form.as_p }}
+        {{ car_form.as_p }}
         <button name="new_record" class="btn" type="submit">Submit</button>
     </form>
     
