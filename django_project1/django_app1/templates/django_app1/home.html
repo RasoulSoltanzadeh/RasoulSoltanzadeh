@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+    <title>Web App</title>
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}?v=2">
+</head>
+<body>
+    
+    <header class="topbar">
+        <span class="brand">Car Records</span>
+        <nav class="nav">
+    <form class="inline-form" action="{% url 'app' %}" method="get"> <button type="submit" class="btn" name="login">App</button> </form>
+
+    <form class="inline-form" action="{% url 'login' %}" method="get"> <button type="submit" class="btn btn-ghost" name="login">Login</button> </form>
+
+    <form class="inline-form" action="{% url 'register' %}" method="get"> <button type="submit" name="register" class="btn btn-ghost">Register</button> </form>
+    
+    <form class="inline-form" action="{% url 'profile' %}" method="get"> <button name="profile" class="btn btn-ghost" type="submit">Profile</button> </form>
+    
+    <form class="inline-form" action="{% url 'logout' %}" method="post"> 
+        {% csrf_token %}
+        <button name="logout" class="btn btn-ghost btn-danger" type="submit">Logout</button> 
+    </form>
+
+        </nav>
+    </header>
+
+    <div class="page">
+    {% if messages %}
+    <ul name="message" class="messages">
+        {% for message in messages %}
+            <li class="{{ message.tag }} alert-{{ message.level_tag }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+</div>
+
+    <section class="hero">
+        <h1>Every car’s details, in one place.</h1>
+        <p>Record mileage, engine, fuel and ownership history, and give each person a role.</p>
+        <div class="actions">
+            <a class="btn" href="{% url 'app' %}">Add a car</a>
+            <a class="btn btn-light" href="{% url 'register' %}">Create an account</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>What you can record</h2>
+        <div class="features">
+            <article class="feature">
+                <div class="art art-km"></div>
+                <h3>Mileage and engine</h3>
+                <p class="muted">Keep km driven, mileage, engine size and max power together.</p>
+            </article>
+            <article class="feature">
+                <div class="art art-fuel"></div>
+                <h3>Fuel and transmission</h3>
+                <p class="muted">Petrol, diesel, CNG or LPG, manual or automatic.</p>
+            </article>
+            <article class="feature">
+                <div class="art art-people"></div>
+                <h3>Owners and roles</h3>
+                <p class="muted">Note the ownership history and give each user a role.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section band">
+        <h2>How it works</h2>
+        <ol class="steps">
+            <li>Create your account</li>
+            <li>Add a car’s details</li>
+            <li>Assign roles to users</li>
+        </ol>
+    </section>
+
+    <footer class="footer">Car Records © {% now "Y" %}</footer>
+</body>
+</html>

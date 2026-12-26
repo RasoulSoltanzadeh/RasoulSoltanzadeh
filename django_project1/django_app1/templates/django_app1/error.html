@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}?v=2">
+    <title>error</title>
+</head>
+<body>
+    <main class="page page-narrow">
+    <form class="card dialog" method="get" action="{% url next %}">
+        <h1>Something went wrong</h1>
+        <p name="error" class="alert alert-error">{{ error }}</p>
+        <button name="OK" class="btn" type="submit">OK</button>
+    </form>
+    </main>
+</body>
+</html>
